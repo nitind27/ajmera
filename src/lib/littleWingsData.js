@@ -1,0 +1,70 @@
+export const LITTLE_WINGS_BRAND = {
+  name: 'Little Wings',
+  tagline: 'Exclusive Kidswear Franchise & Wholesale (0 to 15 Years)',
+  parent: 'Backed by Ajmera Fashion Limited • Surat, Gujarat',
+  phone: '+91-96620-64475',
+  phoneHref: 'tel:+919662064475',
+  email: 'info@littlewings.co',
+  address: 'G-1, Ground Floor, Surana 101, Sahara Darwaja, Ring Road, Umarwada, Surat, Gujarat - 395002',
+  logo: '/images/kids/little-wings-logo.jpg',
+  heroImage: '/images/hero/slide-6-kids-wear.jpg',
+  stats: [
+    { value: '₹20L–₹30L', label: 'Turnkey Investment' },
+    { value: '800–2,000', label: 'Sq.Ft Store Footprint' },
+    { value: '35%–42%', label: 'Retail Gross Margin' },
+    { value: '12–24 Mos', label: 'Target Payback Period' },
+    { value: '0–15 Yrs', label: 'Complete Age Coverage' },
+  ],
+};
+
+export const AGE_COLLECTIONS = [
+  {
+    key: 'newborn',
+    label: '0–2 Yrs Newborn',
+    title: 'Newborn Essentials & Gift Sets',
+    desc: 'Ultra-soft bio-wash cotton onesies, rompers, mittens, booties, and hospital-to-home gift boxes engineered for delicate skin.',
+    avgWholesale: '₹140 – ₹340 / Pc',
+    retailMargin: '42%',
+    image: '/images/kids/kids-tops.jpg',
+    highlights: ['100% Combed Bio-Wash Cotton', 'Snap-Button Easy Diaper Access', 'Premium Gift Box Packaging'],
+  },
+  {
+    key: 'toddlers',
+    label: '3–6 Yrs Toddlers',
+    title: 'Playful Frocs, Tees & Kurta Sets',
+    desc: 'Vibrant everyday tees, printed shorts, birthday frocks, and adorable toddler ethnic sets built for high-frequency repeat buying.',
+    avgWholesale: '₹155 – ₹480 / Pc',
+    retailMargin: '40%',
+    image: '/images/kids/kids-dress.jpg',
+    highlights: ['Breathable Summer & Party Fabrics', 'Non-Toxic Colorfast Prints', 'Fast-Moving Price Points'],
+  },
+  {
+    key: 'juniors',
+    label: '7–10 Yrs Juniors',
+    title: 'Festive Lehengas, Ethnic & Casuals',
+    desc: 'Statement kids lehenga cholis, boys Modi-jacket kurta pajamas, denim joggers, and school-vacation casual collections.',
+    avgWholesale: '₹280 – ₹690 / Pc',
+    retailMargin: '38%',
+    image: '/images/kids/kids-lehenga-choli.jpg',
+    highlights: ['Wedding & Festival Bestsellers', 'Matching Sibling Ethnic Sets', 'Age-Size Graded Packs (4–5 Pcs)'],
+  },
+  {
+    key: 'teens',
+    label: '11–15 Yrs Pre-Teens',
+    title: 'Trendy Streetwear & Party Wear',
+    desc: 'Modern graphic T-shirts, dungarees, Indo-Western gowns, hoodies, and outerwear tailored for style-conscious young shoppers.',
+    avgWholesale: '₹240 – ₹890 / Pc',
+    retailMargin: '39%',
+    image: '/images/kids/kids-kurta-sets.jpg',
+    highlights: ['High-Ticket Party Gowns & Sherwanis', 'All-Season Jackets & Sweatshirts', 'Zero Dead-Stock Replenishment'],
+  },
+];
+
+export const KIDS_TURNKEY_PILLARS = [
+  { title: 'Zero Middleman Factory Pricing', desc: 'Source directly from Surat’s 10 Lacs+ pcs/month manufacturing hub for 35%–42% retail gross margins.' },
+  { title: 'High Repeat Customer Footfall', desc: 'Children outgrow wardrobes every 4–6 months, generating 3x higher annual repeat visits than adult wear.' },
+  { title: 'Turnkey Store Design & Fixtures', desc: 'Complete 3D interior layout, kid-friendly display racks, branding signage, and visual merchandising guide.' },
+  { title: '5-Stage Skin-Safe Quality Check', desc: 'Every garment passes Color Bleeding, Shrinkage, Fusing, Finishing, and Dispatch safety audits.' },
+  { title: 'Year-Round Seasonal Assortment', desc: 'Automated inventory curation across Newborn, Everyday Casuals, Winter Outerwear, and Wedding Ethnic.' },
+  { title: '5-Year Protected Franchise Term', desc: 'Dedicated launch marketing, staff sales training, and territory support from Surat’s expansion desk.' },
+];

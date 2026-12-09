@@ -1,0 +1,102 @@
+================================================================================
+AJMERA FASHION LIMITED — COMPLETE 5-WEBSITE TECHNICAL, SECURITY, UX & BUSINESS AUDIT
+Prepared For: Ajmera Fashion Limited Leadership (Ajay Ajmera, Vijay Ajmera, Mohit Ajmera)
+Audit Scope:
+  1. https://www.ajmerafashion.com/
+  2. https://afsurat.com/
+  3. https://ajmerafashion.in/
+  4. https://ajayajmera.com/
+  5. https://littlewings.co/
+================================================================================
+
+SECTION 1: EXISTING WEBSITES — TECH STACK & WHO BUILT THEM (AGENCY CREDITS)
+--------------------------------------------------------------------------------
+1) https://www.ajmerafashion.com/
+   - Tech Stack: Custom PHP application behind Nginx; Bootstrap, jQuery UI, Owl Carousel, Fancybox, WOW.js, Animate.css, Font Awesome, intlTelInput, jquery.validate, Google Translate, Google reCAPTCHA v2 (on 2 of 6 forms).
+   - Agency / Builder Signature: CSS class signatures `<footer class="web-pulse-india">` and `<div class="webpulse-home_blog">` (WebPulse Solution template/agency signature). Meta author: "Ajmera Fashion Limited".
+   - Tracking: GA4 (G-Z1MMHNY2BR) + Meta Pixel.
+
+2) https://afsurat.com/
+   - Tech Stack: Next.js App Router (`x-powered-by: Next.js`) hosted on Hostinger (LiteSpeed / hPanel) with custom `/api/*` backend endpoints, Fraunces & Inter fonts, Lucide icons.
+   - Agency / Builder Signature: No public footer agency credit; footer displays CIN: U17299GJ2022PLC129445 & `© 2026 Ajmera Fashion Limited`.
+   - Tracking: Exposed QA/Test Google Analytics tag `G-QA7ATEST2` firing live hits in production.
+
+3) https://ajmerafashion.in/
+   - Tech Stack: Shopify storefront behind Cloudflare CDN, Swiper/OwlCarousel, "Shop with AI" widget.
+   - Agency / Builder Signature: Meta author explicitly states:
+     "Ajmera Fashion Website design & developed by GLOBALDSIO IT SOLUTION | Surat Gujarat India | Shopify Developer & Shopify Partner".
+   - Tracking: GA4 (G-8D53DYS0FK) + Google Merchant Center (MC-FXJN3LRTKY).
+
+4) https://ajayajmera.com/
+   - Tech Stack: WordPress hosted on Hostinger (LiteSpeed / hPanel) using Astra Theme (4.14.0), Elementor (4.1.1), Contact Form 7 (6.1.7), Rank Math SEO, Google Site Kit (1.187.0), LoftLoader, Plyr HTML5 Video.
+   - Agency / Builder Signature: No public footer agency credit.
+
+5) https://littlewings.co/
+   - Tech Stack: WordPress (7.1.5) on Hostinger (LiteSpeed / PHP 8.2.36) with custom misspelled theme `wp-content/themes/littelwings`, Bootstrap, Owl/Slick Carousel, Contact Form 7 (6.1.7), Smash Balloon Instagram, FooBox, Rank Math SEO.
+   - Agency / Builder Signature: Footer credit explicitly states:
+     "Design & Developed By : Aone Seo Service" (linking to https://www.aoneseoservice.com/).
+
+================================================================================
+SECTION 2: CRITICAL MISTAKES, SECURITY VULNERABILITIES & BUSINESS LOSSES FOUND
+--------------------------------------------------------------------------------
+A. SECURITY & TECHNICAL HYGIENE VULNERABILITIES
+1. Missing HTTP Security Headers across domains:
+   - ajmerafashion.com, afsurat.com, ajayajmera.com, and littlewings.co lack `X-Frame-Options` (clickjacking risk), `Strict-Transport-Security` (HSTS downgrade risk), `X-Content-Type-Options: nosniff` (MIME-sniffing risk), and proper `Content-Security-Policy` (`afsurat.com`, `ajayajmera.com`, and `littlewings.co` only send `upgrade-insecure-requests`).
+2. Exposed Server & Stack Fingerprinting:
+   - `afsurat.com` exposes `x-powered-by: Next.js`, `platform: hostinger`, `panel: hpanel`, `server: LiteSpeed`.
+   - `littlewings.co` exposes `x-powered-by: PHP/8.2.36`, `platform: hostinger`, `panel: hpanel`, `server: LiteSpeed`, plus public WordPress REST API `/wp-json/` Link header.
+3. Unprotected Public Lead & Franchise Forms (Spam / Bot Risk):
+   - `ajmerafashion.com`: 4 of 6 homepage forms lack CAPTCHA.
+   - `afsurat.com`: `/contact` enquiry form has no CAPTCHA.
+   - `ajmerafashion.in`: `/pages/franchise-inquiry` & newsletter forms have no CAPTCHA.
+   - `ajayajmera.com`: All 4 Contact Form 7 forms on `/contact-us/` lack CAPTCHA.
+   - `littlewings.co`: Contact & Franchise Contact Form 7 forms lack CAPTCHA.
+4. Production QA / Test Analytics Leakage:
+   - `afsurat.com` fires live `page_view` analytics to a test/QA tag `tid=G-QA7ATEST2`, corrupting marketing attribution.
+5. Server Instability & Broken Media Requests:
+   - `ajmerafashion.com` showed HTTP 502 Bad Gateway / connection drops and a 10s reload timeout during navigation; an image request hit the HTML homepage returning `text/html`.
+   - `ajayajmera.com` triggers a failed video load (`Opening-video-1.mp4` -> `net::ERR_ABORTED`).
+
+B. BRAND CREDIBILITY, UX & CONVERSION BUGS HURTING SALES
+1. Fragmented Ecosystem (Zero Cross-Integration):
+   - 5 separate websites built by at least 3+ different agencies (WebPulse, Globaldsio, Aone Seo Service, custom Next.js/Hostinger) with no unified catalog, login, or consistent data.
+2. Conflicting Metrics & Identity Confusion:
+   - Phone numbers split across `+91-884-942-9440`, `+91-63589-07210`, and `+91-63521-77288`.
+   - Generic Gmail (`ajmerafashionlimited@gmail.com`) shown on `afsurat.com` corporate footer & contact page alongside `CIN: U17299GJ2022PLC129445`.
+   - `ajmerafashion.in` homepage says "₹200 Cr+ GMV Processed" while its own `/pages/franchise-inquiry` page says "₹500 Cr+ GMV Processed".
+   - `ajmerafashion.in/cart` displays unconfigured placeholder top bar: `+333-333-333 · Announcement bar text · your@mail.com`.
+3. Broken Links, Empty Pages & Blank Images:
+   - `ajmerafashion.com` homepage has 250 `href="#"` links out of 619 total links + 5 `javascript:` links.
+   - `afsurat.com/investors` has ZERO documents ("No documents found", "No corporate announcements have been published yet").
+   - `afsurat.com` "What Our Partners Say" section renders completely empty.
+   - `afsurat.com` has 14 of 20 categories with 0 products, and 7 of 12 page-1 products show blank `img src=""`.
+   - `ajmerafashion.in/collections` has an empty `SA` collection (`0 products`) and `Track Order` links to `#`.
+   - `littlewings.co` has 21 `href="#"` links, repeats the exact same 2 product titles 8 times, and mistakenly calls itself "India's best ethnic wear franchise chain" on a kidswear site.
+4. Mismatched Product Images & Metadata:
+   - `afsurat.com/products/banarasi-silk-blend-saree-heritage-series` says "Colour: Royal Red" while showing an olive green saree.
+   - `afsurat.com/franchise/little-wings` uses adult women's kurti/salwar photos for Boys & Girls kids categories and has 2 blank white tiles.
+   - `ajmerafashion.in` uses raw `Screenshot2026-10-28...png` and `ChatGPT_Image_...png` filenames as public store images, and pale near-invisible text on `/pages/about-us`.
+5. Missing High-Ticket B2B Revenue Features:
+   - `ajmerafashion.com` and `afsurat.com` have NO live pricing, NO set MOQ, NO bulk tier slabs, NO cart, NO Proforma GST Invoice, and NO buyer portal.
+   - `ajmerafashion.in` enforces ₹25,000 MOV but lacks 18+ core categories (Kurtis, Lehengas, Suits, Mens, Kids) and lacks a GSTIN / Proforma invoice checkout field in the cart.
+
+================================================================================
+SECTION 3: WHAT OUR NEW UNIFIED NEXT.JS + MYSQL PLATFORM DELIVERS
+--------------------------------------------------------------------------------
+1. Single Unified Platform (Replacing Fragmented Multi-Site Confusion):
+   - Combines Corporate Trust + Live B2B Commerce + FOFO Franchise Engine + Global Exports + Investor Governance in ONE ultra-fast Next.js 15 + MySQL (phpMyAdmin) application.
+2. Live Set-Wise Pricing, MOQ & Automatic Volume Slab Discounts:
+   - Per-piece + full-set rates, MOQ enforcement, retail margin badges (~42%–49%), and automatic 6% discount (5–19 sets) / 12% discount (20+ sets).
+3. Slide-Over B2B Quote Cart & Printable GST Proforma Invoice (`/proforma/RFQ-...`):
+   - Buyers build multi-SKU bulk carts and generate instant MySQL-backed GST Proforma Invoices with HSN 5407, 5% GST split, GSTIN, and Print-to-PDF.
+4. Smart Stock Assortment Recommender & 90-Day Profit Simulator:
+   - Converts new boutique & retail visitors into larger bulk buyers by curating 4-catalog starter bundles and projecting 90-day compounding profit.
+5. B2B GSTIN Buyer Portal (`/b2b-portal`) & Pincode Logistics Checker:
+   - Validates 15-digit Indian GSTIN format, tracks RFQ orders live from MySQL, and checks Surat dispatch + transport ETA (VRL/TCI/Delhivery) by 6-digit pincode.
+6. Interactive 4-Model FOFO Franchise ROI Calculator (`/franchise`):
+   - Compares Model A (₹12.5L), Model B (₹26L), Model C (₹58L), and Model D (₹1.12 Cr) with 0% royalty and interactive monthly net profit & payback calculation.
+7. Global Export Desk (`/exports`) & Populated Investor Hub (`/investors`):
+   - Multi-currency switcher (`INR`, `USD`, `AED`, `GBP`), carton/freight estimator for 30+ countries, and populated governance/IEC/financial documents.
+8. Security Hardening & Clean MySQL/phpMyAdmin Management (`/admin`):
+   - Configured `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, parameterized `mysql2` queries (SQL-injection safe), zero test analytics leakage, and 12 clean `utf8mb4` tables manageable in phpMyAdmin.
+================================================================================
