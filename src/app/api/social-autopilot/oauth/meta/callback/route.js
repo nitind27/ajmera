@@ -5,13 +5,12 @@ import {
   exchangeCodeForShortMetaToken,
   exchangeShortToLongMetaToken,
 } from '@/lib/socialAutopilot';
+import { resolveRequestOrigin } from '@/lib/siteUrl';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(req) {
-  const hostHeader = req.headers.get('x-forwarded-host') || req.headers.get('host');
-  const protoHeader = req.headers.get('x-forwarded-proto') || (req.nextUrl.protocol ? req.nextUrl.protocol.replace(':', '') : 'http');
-  const origin = hostHeader ? `${protoHeader}://${hostHeader}` : req.nextUrl.origin;
+  const origin = resolveRequestOrigin(req);
   const backBase = `${origin}/social-autopilot`;
 
   try {

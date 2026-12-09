@@ -15,6 +15,7 @@ import {
   verifyInstagramLiveToken,
 } from '@/lib/socialAutopilot';
 import { diagnoseTikTokNetwork, launchIsolatedVpsBrowser, saveVpsBridgeConfig } from '@/lib/vpsProxy';
+import { resolveRequestOrigin } from '@/lib/siteUrl';
 
 export const dynamic = 'force-dynamic';
 
@@ -563,8 +564,9 @@ export async function POST(req) {
     }
 
     if (action === 'launch_vps_browser') {
-      const target = String(body.targetUrl || 'http://localhost:3000/social-autopilot?tab=accounts').trim();
-      const safeTarget = /^https?:\/\//i.test(target) ? target : 'http://localhost:3000/social-autopilot?tab=accounts';
+      const fallbackUrl = `${resolveRequestOrigin(req)}/social-autopilot?tab=accounts`;
+      const target = String(body.targetUrl || fallbackUrl).trim();
+      const safeTarget = /^https?:\/\//i.test(target) ? target : fallbackUrl;
       const launched = await launchIsolatedVpsBrowser({ targetUrl: safeTarget });
       return NextResponse.json({ ok: true, ...launched });
     }
@@ -575,10 +577,14 @@ export async function POST(req) {
         return NextResponse.json({ ok: false, error: 'Redirect URL ya ?code= paste karein.' }, { status: 400 });
       }
       let code = raw;
+      let parsedRedirectUri = '';
       if (/^https?:\/\//i.test(raw) || raw.includes('code=')) {
         try {
           const parsed = new URL(raw.startsWith('http') ? raw : `http://localhost/?${raw.replace(/^\?/, '')}`);
           code = String(parsed.searchParams.get('code') || '').trim();
+          if (raw.startsWith('http') && parsed.pathname.includes('/api/social-autopilot/oauth/tiktok/callback')) {
+            parsedRedirectUri = `${parsed.origin}${parsed.pathname}`;
+          }
         } catch {
           const m = raw.match(/[?&]code=([^&]+)/);
           code = m ? decodeURIComponent(m[1]) : raw;
@@ -589,8 +595,8 @@ export async function POST(req) {
       }
       const clientKey = String(process.env.TIKTOK_CLIENT_KEY || '').trim();
       const clientSecret = String(process.env.TIKTOK_CLIENT_SECRET || '').trim();
-      const origin = String(body.origin || req.headers.get('origin') || 'http://localhost:3000').replace(/\/$/, '');
-      const redirectUri = `${origin}/api/social-autopilot/oauth/tiktok/callback`;
+      const origin = String(body.origin || resolveRequestOrigin(req)).replace(/\/$/, '');
+      const redirectUri = parsedRedirectUri || `${origin}/api/social-autopilot/oauth/tiktok/callback`;
       const saved = await exchangeCodeAndSaveTikTokAccount({ clientKey, clientSecret, redirectUri, code });
       const data = await fetchSocialAutopilotBootstrap();
       return NextResponse.json({

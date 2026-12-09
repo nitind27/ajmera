@@ -75,7 +75,9 @@ export default function CallCenterClient({ initialData }) {
     exotel_token: '',
     exotel_subdomain: initialData?.config?.exotel_subdomain || 'api.exotel.com',
   }));
-  const [originUrl, setOriginUrl] = useState('http://localhost:3000');
+  const [originUrl, setOriginUrl] = useState(
+    (process.env.NEXT_PUBLIC_SITE_URL || 'https://ajmera.codeatinfotech.com').replace(/\/$/, '')
+  );
 
   // Live WebRTC Audio State
   const [micMuted, setMicMuted] = useState(false);

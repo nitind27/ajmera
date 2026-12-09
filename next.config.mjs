@@ -3,6 +3,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
     remotePatterns: [
+      { protocol: 'https', hostname: 'ajmera.codeatinfotech.com' },
       { protocol: 'https', hostname: 'www.ajmerafashion.com' },
       { protocol: 'https', hostname: 'afsurat.com' },
       { protocol: 'https', hostname: 'ajmerafashion.in' },

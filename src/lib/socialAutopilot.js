@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { query } from './db';
 import { getVpsBridgeConfig, proxiedFetch } from './vpsProxy';
+import { PRODUCTION_SITE_URL } from './siteUrl';
 
 export const SOCIAL_PLATFORMS = [
   {
@@ -278,7 +279,7 @@ export async function dispatchVideoToPlatform(video, account, globalPublicBaseUr
   const token = String(account.access_token || '').trim();
   const accountId = normalizeSocialAccountId(platform, account.account_id);
   const webhookUrl = String(account.webhook_url || '').trim();
-  const baseUrl = String(globalPublicBaseUrl || account.public_base_url || '').trim().replace(/\/$/, '');
+  const baseUrl = String(globalPublicBaseUrl || account.public_base_url || PRODUCTION_SITE_URL).trim().replace(/\/$/, '');
   const fullMediaUrl = /^https?:\/\//i.test(video.media_url)
     ? video.media_url
     : baseUrl
@@ -917,7 +918,7 @@ export async function fetchSocialAutopilotBootstrap() {
     failed: queue.filter((q) => q.status === 'failed').length,
     uploading: queue.filter((q) => q.status === 'uploading').length,
     autopilotEnabled: accounts.some((a) => a.autopilot_enabled),
-    publicBaseUrl: accounts.find((a) => a.public_base_url)?.public_base_url || '',
+    publicBaseUrl: accounts.find((a) => a.public_base_url)?.public_base_url || PRODUCTION_SITE_URL,
   };
 
   const vpsRaw = await getVpsBridgeConfig();

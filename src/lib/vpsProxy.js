@@ -6,6 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { spawn } from 'node:child_process';
 import { query } from './db';
+import { PRODUCTION_SITE_URL } from './siteUrl';
 
 const globalForProxy = globalThis;
 
@@ -467,7 +468,7 @@ function findLocalBrowserExecutable() {
   return candidates.find((p) => fs.existsSync(p)) || null;
 }
 
-export async function launchIsolatedVpsBrowser({ targetUrl = 'http://localhost:3000/social-autopilot?tab=accounts' } = {}) {
+export async function launchIsolatedVpsBrowser({ targetUrl = `${PRODUCTION_SITE_URL}/social-autopilot?tab=accounts` } = {}) {
   const cfg = await getVpsBridgeConfig();
   if (!cfg.proxyUrl) {
     throw new Error('Pehle VPS Network Bridge card mein apna VPS Proxy URL (socks5:// ya http://) save karein.');

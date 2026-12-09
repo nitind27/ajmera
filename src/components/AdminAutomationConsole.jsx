@@ -198,7 +198,7 @@ export default function AdminAutomationConsole({
                         `Namaste ${o.buyer_name}, your Ajmera Fashion Proforma Quote ${o.quote_number} for ${formatMoney(
                           o.total_inr,
                           'INR'
-                        )} is ready! View/Print GST Invoice at: http://localhost:3000/proforma/${o.quote_number}`
+                        )} is ready! View/Print GST Invoice at: ${(typeof window !== 'undefined' ? window.location.origin : 'https://ajmera.codeatinfotech.com')}/proforma/${o.quote_number}`
                       )}`}
                       target="_blank"
                       rel="noreferrer"

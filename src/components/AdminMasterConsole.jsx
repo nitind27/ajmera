@@ -1281,7 +1281,7 @@ export default function AdminMasterConsole({
                               `Namaste ${o.buyer_name}, your Ajmera Fashion Order ${o.quote_number} (${formatMoney(
                                 o.total_inr,
                                 'INR'
-                              )}) status: ${o.status}${o.lr_number ? ` | Transport: ${o.transport_partner || ''} LR: ${o.lr_number}` : ''}. Track at http://localhost:3000/track-order`
+                              )}) status: ${o.status}${o.lr_number ? ` | Transport: ${o.transport_partner || ''} LR: ${o.lr_number}` : ''}. Track at ${(typeof window !== 'undefined' ? window.location.origin : 'https://ajmera.codeatinfotech.com')}/track-order`
                             )}`}
                             target="_blank"
                             rel="noreferrer"

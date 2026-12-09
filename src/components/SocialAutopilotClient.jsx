@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { PRODUCTION_SITE_URL } from '@/lib/siteUrl';
 import {
   Activity,
   AlertCircle,
@@ -214,7 +215,7 @@ export default function SocialAutopilotClient({ initialData, libraryReels = [] }
   const [metaAppId, setMetaAppId] = useState('');
   const [metaAppSecret, setMetaAppSecret] = useState('');
   const [metaShortToken, setMetaShortToken] = useState('');
-  const [redirectOrigin, setRedirectOrigin] = useState('http://localhost:3000');
+  const [redirectOrigin, setRedirectOrigin] = useState(PRODUCTION_SITE_URL);
   const [metaInspect, setMetaInspect] = useState(null);
   const [inspectBusy, setInspectBusy] = useState(false);
   const [tiktokOauthBusy, setTiktokOauthBusy] = useState(false);
@@ -2059,7 +2060,7 @@ export default function SocialAutopilotClient({ initialData, libraryReels = [] }
                           <input
                             value={tiktokCodeInput}
                             onChange={(e) => setTiktokCodeInput(e.target.value)}
-                            placeholder="Phone/VPN login ke baad mila Redirect URL (http://localhost:3000/...?code=...) ya code paste karein"
+                            placeholder={`Phone/VPN login ke baad mila Redirect URL (${redirectOrigin}/...?code=...) ya code paste karein`}
                             style={{ ...cleanInput, flex: '1 1 220px', fontSize: '11.5px', padding: '7px 10px' }}
                           />
                           <button
@@ -2150,7 +2151,7 @@ export default function SocialAutopilotClient({ initialData, libraryReels = [] }
                 <strong>Public HTTPS Origin (For Live Meta/TikTok Pulls):</strong> Enter your HTTPS domain or tunnel URL if uploading local files via Meta Cloud.
               </div>
               <div style={{ display: 'flex', gap: '8px' }}>
-                <input value={publicBaseUrl} onChange={(e) => setPublicBaseUrl(e.target.value)} placeholder="https://media.ajmerafashion.com" style={{ ...cleanInput, width: '240px' }} />
+                <input value={publicBaseUrl} onChange={(e) => setPublicBaseUrl(e.target.value)} placeholder={PRODUCTION_SITE_URL} style={{ ...cleanInput, width: '240px' }} />
                 <button
                   type="button"
                   onClick={() => runAction({ action: 'update_global_settings', autopilot_enabled: stats.autopilotEnabled, public_base_url: publicBaseUrl })}

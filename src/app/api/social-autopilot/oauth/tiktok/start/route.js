@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import { NextResponse } from 'next/server';
 import { storeTikTokOauthState } from '@/lib/socialAutopilot';
+import { resolveRequestOrigin } from '@/lib/siteUrl';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,9 +18,7 @@ export async function POST(req) {
       );
     }
 
-    const hostHeader = req.headers.get('x-forwarded-host') || req.headers.get('host');
-    const protoHeader = req.headers.get('x-forwarded-proto') || (req.nextUrl.protocol ? req.nextUrl.protocol.replace(':', '') : 'http');
-    const origin = hostHeader ? `${protoHeader}://${hostHeader}` : req.nextUrl.origin;
+    const origin = resolveRequestOrigin(req);
     const redirectUri = `${origin}/api/social-autopilot/oauth/tiktok/callback`;
 
     const state = crypto.randomUUID();
