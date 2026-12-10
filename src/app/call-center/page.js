@@ -10,6 +10,11 @@ export const metadata = {
 };
 
 export default async function CallCenterPage() {
-  const initialData = await fetchCallCenterBootstrap();
+  let initialData;
+  try {
+    initialData = await fetchCallCenterBootstrap();
+  } catch (err) {
+    initialData = { dbError: err?.message || 'Database connection failed.', config: {}, agents: [], calls: [], logs: [] };
+  }
   return <CallCenterClient initialData={initialData} />;
 }

@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import { query } from '@/lib/db';
+import { safeCachedQuery } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
 export default async function SitemapPage() {
   const [categories, subcategories] = await Promise.all([
-    query('SELECT * FROM categories ORDER BY display_order ASC'),
-    query('SELECT * FROM subcategories ORDER BY category_id ASC, display_order ASC'),
+    safeCachedQuery('sitemap:cats', 'SELECT * FROM categories ORDER BY display_order ASC', [], 15000, []),
+    safeCachedQuery('sitemap:subcats', 'SELECT * FROM subcategories ORDER BY category_id ASC, display_order ASC', [], 15000, []),
   ]);
 
   return (

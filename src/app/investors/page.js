@@ -1,14 +1,14 @@
 import Link from 'next/link';
 import { FileText, ShieldCheck } from 'lucide-react';
-import { query } from '@/lib/db';
+import { safeCachedQuery } from '@/lib/db';
 import { BRAND } from '@/lib/siteData';
 
 export const dynamic = 'force-dynamic';
 
 export default async function InvestorsPage() {
   const [docs, leadership] = await Promise.all([
-    query('SELECT * FROM investor_documents ORDER BY published_date DESC'),
-    query('SELECT * FROM leadership ORDER BY display_order ASC'),
+    safeCachedQuery('investors:docs', 'SELECT * FROM investor_documents ORDER BY published_date DESC', [], 15000, []),
+    safeCachedQuery('home:leadership', 'SELECT * FROM leadership ORDER BY display_order ASC', [], 15000, []),
   ]);
 
   return (

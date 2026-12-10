@@ -563,6 +563,11 @@ export default function SocialAutopilotClient({ initialData, libraryReels = [] }
       </header>
 
       <div className="container" style={{ padding: '20px 20px 56px', maxWidth: '1220px' }}>
+        {data?.dbError && (
+          <div style={{ marginBottom: '14px', padding: '12px 16px', borderRadius: '12px', background: '#FFF1F2', border: '1.5px solid #FDA4AF', color: '#9F1239', fontSize: '13px', lineHeight: 1.55 }}>
+            <strong>⚠ Database Connected Nahi Hai ({data.dbError}):</strong> Live server par <code>.env</code> / <code>.env.local</code> mein sahi <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code>, aur <code>DB_NAME</code> set karke MySQL port 3306 allow karein aur app restart karein.
+          </div>
+        )}
         {/* Clean 4-Metric Row */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px', marginBottom: '18px' }}>
           <StatTile title="Total Videos" value={stats.total || 0} sub="Queued in system" accent="#0B162C" />

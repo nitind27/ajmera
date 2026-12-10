@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { query } from '@/lib/db';
+import { safeCachedQuery } from '@/lib/db';
 import StoreLocatorClient from '@/components/StoreLocatorClient';
 
 export const dynamic = 'force-dynamic';
@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 export default async function StoresPage() {
-  const stores = await query('SELECT * FROM showroom_stores WHERE is_open = 1 ORDER BY id ASC');
+  const stores = await safeCachedQuery('stores:open', 'SELECT * FROM showroom_stores WHERE is_open = 1 ORDER BY id ASC', [], 15000, []);
 
   return (
     <>

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import BuyerAccountClient from '@/components/BuyerAccountClient';
-import { query } from '@/lib/db';
+import { safeCachedQuery } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,14 +11,13 @@ export const metadata = {
 };
 
 export default async function BuyerAccountPage() {
-  let catalogProducts = [];
-  try {
-    catalogProducts = await query(
-      'SELECT id, sku, title, slug, fabric, category_slug, color_name, unit_price_inr, suggested_mrp_inr, moq_pieces, image_url FROM products ORDER BY id ASC LIMIT 24'
-    );
-  } catch {
-    catalogProducts = [];
-  }
+  const catalogProducts = await safeCachedQuery(
+    'buyer:products24',
+    'SELECT id, sku, title, slug, fabric, category_slug, color_name, unit_price_inr, suggested_mrp_inr, moq_pieces, image_url FROM products ORDER BY id ASC LIMIT 24',
+    [],
+    15000,
+    []
+  );
 
   return (
     <>

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Sparkles, ArrowRight, Phone, Mail, ArrowUpRight, ShieldCheck } from 'lucide-react';
-import { query } from '@/lib/db';
+import { safeCachedQuery } from '@/lib/db';
 import { getSiteSettingsMap } from '@/lib/siteSettings';
 import { LITTLE_WINGS_BRAND, KIDS_TURNKEY_PILLARS } from '@/lib/littleWingsData';
 import LittleWingsClient from '@/components/LittleWingsClient';
@@ -20,7 +20,7 @@ const PILLAR_THEMES = [
 
 export default async function KidsFranchisePage() {
   const [kidsProducts, settings] = await Promise.all([
-    query("SELECT * FROM products WHERE section_group = 'kids_collection' ORDER BY id ASC"),
+    safeCachedQuery('kids:products', "SELECT * FROM products WHERE section_group = 'kids_collection' ORDER BY id ASC", [], 15000, []),
     getSiteSettingsMap(),
   ]);
   const lwPhone = settings.lw_phone || LITTLE_WINGS_BRAND.phone;

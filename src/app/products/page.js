@@ -1,13 +1,13 @@
 import Link from 'next/link';
-import { query } from '@/lib/db';
+import { safeCachedQuery } from '@/lib/db';
 import ProductsExplorer from '@/components/ProductsExplorer';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ProductsPage() {
   const [products, categories] = await Promise.all([
-    query('SELECT * FROM products ORDER BY id ASC'),
-    query('SELECT * FROM categories WHERE is_active = 1 ORDER BY display_order ASC'),
+    safeCachedQuery('home:products', 'SELECT * FROM products ORDER BY id ASC', [], 15000, []),
+    safeCachedQuery('home:categories', 'SELECT * FROM categories WHERE is_active = 1 ORDER BY display_order ASC', [], 15000, []),
   ]);
 
   return (

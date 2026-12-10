@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import { query } from '@/lib/db';
+import { safeCachedQuery } from '@/lib/db';
 import { WHY_CHOOSE_STATS, FOUNDER_PILLARS, QUALITY_TESTS, PRODUCTION_STAGES, BRAND } from '@/lib/siteData';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AboutPage() {
-  const leadership = await query('SELECT * FROM leadership ORDER BY display_order ASC');
+  const leadership = await safeCachedQuery('home:leadership', 'SELECT * FROM leadership ORDER BY display_order ASC', [], 15000, []);
 
   return (
     <>

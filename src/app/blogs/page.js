@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { query } from '@/lib/db';
+import { safeCachedQuery } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
 export default async function BlogsPage() {
-  const blogs = await query('SELECT * FROM blogs ORDER BY published_date DESC');
+  const blogs = await safeCachedQuery('blogs:all', 'SELECT * FROM blogs ORDER BY published_date DESC', [], 15000, []);
 
   return (
     <>

@@ -1,4 +1,4 @@
-import { query } from '@/lib/db';
+import { safeQuery } from '@/lib/db';
 import { getSiteSettingsMap } from '@/lib/siteSettings';
 import { getAdminSession } from '@/lib/adminAuth';
 import AdminMasterConsole from '@/components/AdminMasterConsole';
@@ -40,26 +40,26 @@ export default async function AdminMasterPage() {
     auditLogs,
     reels,
   ] = await Promise.all([
-    query('SELECT * FROM wholesale_orders ORDER BY created_at DESC LIMIT 60'),
-    query('SELECT * FROM b2b_buyers ORDER BY created_at DESC LIMIT 60'),
-    query('SELECT * FROM enquiries ORDER BY created_at DESC LIMIT 60'),
-    query('SELECT * FROM franchise_applications ORDER BY created_at DESC LIMIT 60'),
-    query('SELECT * FROM supplier_applications ORDER BY created_at DESC LIMIT 60'),
-    query('SELECT * FROM promo_codes ORDER BY id DESC'),
-    query('SELECT * FROM categories ORDER BY display_order ASC'),
-    query('SELECT * FROM products ORDER BY id DESC'),
-    query('SELECT * FROM blogs ORDER BY published_date DESC'),
-    query('SELECT * FROM testimonials ORDER BY display_order ASC'),
-    query('SELECT * FROM leadership ORDER BY display_order ASC'),
-    query('SELECT * FROM investor_documents ORDER BY published_date DESC'),
-    query('SELECT COALESCE(SUM(total_inr), 0) AS pipeline_inr FROM wholesale_orders'),
+    safeQuery('SELECT * FROM wholesale_orders ORDER BY created_at DESC LIMIT 60'),
+    safeQuery('SELECT * FROM b2b_buyers ORDER BY created_at DESC LIMIT 60'),
+    safeQuery('SELECT * FROM enquiries ORDER BY created_at DESC LIMIT 60'),
+    safeQuery('SELECT * FROM franchise_applications ORDER BY created_at DESC LIMIT 60'),
+    safeQuery('SELECT * FROM supplier_applications ORDER BY created_at DESC LIMIT 60'),
+    safeQuery('SELECT * FROM promo_codes ORDER BY id DESC'),
+    safeQuery('SELECT * FROM categories ORDER BY display_order ASC'),
+    safeQuery('SELECT * FROM products ORDER BY id DESC'),
+    safeQuery('SELECT * FROM blogs ORDER BY published_date DESC'),
+    safeQuery('SELECT * FROM testimonials ORDER BY display_order ASC'),
+    safeQuery('SELECT * FROM leadership ORDER BY display_order ASC'),
+    safeQuery('SELECT * FROM investor_documents ORDER BY published_date DESC'),
+    safeQuery('SELECT COALESCE(SUM(total_inr), 0) AS pipeline_inr FROM wholesale_orders'),
     getSiteSettingsMap(),
-    query('SELECT * FROM video_slots ORDER BY id DESC LIMIT 40'),
-    query('SELECT * FROM showroom_stores ORDER BY id ASC'),
-    query('SELECT * FROM sample_box_requests ORDER BY id DESC LIMIT 40'),
-    query('SELECT id, username, full_name, role, is_active, created_at FROM admin_users ORDER BY id ASC'),
-    query('SELECT * FROM admin_activity_logs ORDER BY id DESC LIMIT 40'),
-    query('SELECT * FROM insta_reels ORDER BY is_featured DESC, display_order ASC, id DESC'),
+    safeQuery('SELECT * FROM video_slots ORDER BY id DESC LIMIT 40'),
+    safeQuery('SELECT * FROM showroom_stores ORDER BY id ASC'),
+    safeQuery('SELECT * FROM sample_box_requests ORDER BY id DESC LIMIT 40'),
+    safeQuery('SELECT id, username, full_name, role, is_active, created_at FROM admin_users ORDER BY id ASC'),
+    safeQuery('SELECT * FROM admin_activity_logs ORDER BY id DESC LIMIT 40'),
+    safeQuery('SELECT * FROM insta_reels ORDER BY is_featured DESC, display_order ASC, id DESC'),
   ]);
 
   const pipelineInr = Number(statsRows[0]?.pipeline_inr || 0);

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { query } from '@/lib/db';
+import { safeCachedQuery } from '@/lib/db';
 import CatalogBuilderClient from '@/components/CatalogBuilderClient';
 
 export const dynamic = 'force-dynamic';
@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 export default async function CatalogBuilderPage() {
-  const products = await query('SELECT * FROM products ORDER BY id ASC');
+  const products = await safeCachedQuery('home:products', 'SELECT * FROM products ORDER BY id ASC', [], 15000, []);
 
   return (
     <>

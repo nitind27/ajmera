@@ -10,6 +10,11 @@ export const metadata = {
 };
 
 export default async function GlobalBuyersPage() {
-  const initialData = await fetchGlobalLeadsBootstrap();
+  let initialData;
+  try {
+    initialData = await fetchGlobalLeadsBootstrap();
+  } catch (err) {
+    initialData = { dbError: err?.message || 'Database unavailable', leads: [], bookings: [], stats: {} };
+  }
   return <GlobalBuyersClient initialData={initialData} />;
 }

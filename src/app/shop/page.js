@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ShoppingBag, Truck, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
-import { query } from '@/lib/db';
+import { safeCachedQuery } from '@/lib/db';
 import OnlineShopClient from '@/components/OnlineShopClient';
 
 export const dynamic = 'force-dynamic';
@@ -16,10 +16,10 @@ export default async function OnlineShopPage({ searchParams }) {
   const storeCode = String(params?.store || '').trim();
 
   const [products, categories, branchRows] = await Promise.all([
-    query('SELECT * FROM products ORDER BY id ASC'),
-    query('SELECT * FROM categories WHERE is_active = 1 ORDER BY display_order ASC'),
+    safeCachedQuery('home:products', 'SELECT * FROM products ORDER BY id ASC', [], 15000, []),
+    safeCachedQuery('home:categories', 'SELECT * FROM categories WHERE is_active = 1 ORDER BY display_order ASC', [], 15000, []),
     storeCode
-      ? query('SELECT * FROM erp_branches WHERE branch_code = ? LIMIT 1', [storeCode])
+      ? safeCachedQuery(`branch:${storeCode}`, 'SELECT * FROM erp_branches WHERE branch_code = ? LIMIT 1', [storeCode], 15000, [])
       : Promise.resolve([]),
   ]);
   const storeBranch = branchRows[0] || null;

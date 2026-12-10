@@ -1,4 +1,4 @@
-import { query } from './db';
+import { invalidateDbCache, query, safeCachedQuery } from './db';
 
 export const DEFAULT_SITE_SETTINGS = {
   announcement_text:
@@ -74,7 +74,7 @@ export async function getSiteSettingsMap() {
   const merged = { ...DEFAULT_SITE_SETTINGS };
   try {
     await ensureSiteSettingsTable();
-    const rows = await query('SELECT setting_key, setting_value FROM site_settings');
+    const rows = await safeCachedQuery('site_settings:all', 'SELECT setting_key, setting_value FROM site_settings', [], 15000, []);
     for (const row of rows) {
       if (row.setting_key && row.setting_value !== null && row.setting_value !== '') {
         merged[row.setting_key] = row.setting_value;
@@ -98,5 +98,6 @@ export async function saveSiteSettings(updates = {}) {
       [key, group, String(val ?? '')]
     );
   }
+  invalidateDbCache('site_settings:');
   return getSiteSettingsMap();
 }

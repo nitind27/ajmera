@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
-import { query } from '@/lib/db';
+import { safeCachedQuery } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
 export default async function BlogDetailPage({ params }) {
   const { slug } = await params;
-  const rows = await query('SELECT * FROM blogs WHERE slug = ? LIMIT 1', [slug]);
+  const rows = await safeCachedQuery(`blog:${slug}`, 'SELECT * FROM blogs WHERE slug = ? LIMIT 1', [slug], 15000, []);
   const blog = rows[0];
   if (!blog) notFound();
 
